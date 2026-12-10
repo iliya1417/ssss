@@ -14,6 +14,10 @@ fi
 
 echo
 echo "Starting payroll app..."
-echo "Open: http://localhost:3000"
+echo "The browser will open automatically at: http://localhost:3000"
+echo "Keep this terminal open while using the app."
 echo
+
+( sleep 4 && (open "http://localhost:3000" >/dev/null 2>&1 || xdg-open "http://localhost:3000" >/dev/null 2>&1 || python3 -m webbrowser "http://localhost:3000" >/dev/null 2>&1 || true) ) &
+
 npm run dev
